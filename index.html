@@ -28,6 +28,10 @@
             --skill-digraphs: #27ae60;
             --skill-long-vowels: #d35400;
             --skill-sight-words: #8e44ad;
+            --skill-r-controlled: #c0392b;
+            --skill-vowel-teams: #2980b9;
+            --skill-inflections: #e67e22;
+            --skill-contractions: #16a085;
         }
 
         body.dark-mode {
@@ -110,77 +114,82 @@
         }
 
         .header-area {
-            border-bottom: 2px solid var(--primary-color);
-            padding: 30px 40px 20px 40px;
+            border-bottom: 3px dashed var(--accent-color);
+            padding: 25px 40px 20px 40px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
             background: linear-gradient(to bottom, var(--paper-color), var(--frame-bg));
+            position: relative;
+            overflow: hidden;
         }
+
+        .header-area::before, .header-area::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--accent-color);
+            opacity: 0.15;
+            border-radius: 50%;
+        }
+        .header-area::before { top: -20px; left: -20px; }
+        .header-area::after { bottom: -20px; right: -20px; }
 
         .brand-title {
             font-family: var(--font-main);
-            font-size: 36px;
+            font-size: 32px;
             font-weight: 900;
             color: var(--primary-color);
             text-align: center;
             margin: 0;
             line-height: 1.1;
-            text-shadow:
-                1px 1px 0px rgba(255,255,255,0.4),
-                2px 2px 0px rgba(0,0,0,0.1),
-                3px 3px 0px rgba(0,0,0,0.1);
+            text-shadow: 1px 1px 0px rgba(255,255,255,0.4), 2px 2px 0px rgba(0,0,0,0.1);
         }
 
         .subtitle {
             font-family: var(--font-ui);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
             color: var(--text-color);
             opacity: 0.7;
         }
 
-        /* PROGRESS BAR */
         .progress-bar-container {
             width: 100%;
-            max-width: 400px;
-            height: 8px;
+            max-width: 350px;
+            height: 10px;
             background: var(--border-color);
-            border-radius: 4px;
+            border-radius: 5px;
             overflow: hidden;
             margin-top: 5px;
+            border: 1px solid rgba(0,0,0,0.1);
         }
 
         .progress-bar-fill {
             height: 100%;
-            background: var(--accent-color);
-            border-radius: 4px;
-            transition: width 0.3s ease;
+            background: linear-gradient(90deg, var(--accent-color), var(--success-color));
+            border-radius: 5px;
+            transition: width 0.4s ease;
         }
 
-        /* STUDENT INFO BAR */
         .student-info-bar {
             display: flex;
             justify-content: space-between;
             width: 100%;
-            max-width: 600px;
-            margin-top: 15px;
+            max-width: 550px;
+            margin-top: 10px;
             gap: 20px;
         }
 
-        .info-field {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+        .info-field { flex: 1; display: flex; flex-direction: column; gap: 4px; }
 
         .info-label {
             font-family: var(--font-main);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
             color: var(--text-color);
             opacity: 0.8;
@@ -193,34 +202,29 @@
             border-bottom: 2px dashed var(--border-color);
             background: transparent;
             font-family: var(--font-main);
-            font-size: 18px;
+            font-size: 17px;
             color: var(--text-color);
             padding: 4px 0;
             outline: none;
             transition: border-color 0.2s;
         }
 
-        .info-input:focus {
-            border-bottom-color: var(--accent-color);
-        }
+        .info-input:focus { border-bottom-color: var(--accent-color); }
 
-        .content-area {
-            padding: 30px 40px 40px 40px;
-            flex-grow: 1;
-        }
+        .content-area { padding: 30px 40px 40px 40px; flex-grow: 1; }
 
-        /* PHONICS SKILL BADGE */
         .skill-badge {
             display: inline-block;
-            padding: 6px 16px;
-            border-radius: 20px;
+            padding: 5px 14px;
+            border-radius: 15px;
             font-family: var(--font-main);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
             color: white;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
         h2.unit-title {
@@ -234,38 +238,41 @@
             padding-bottom: 10px;
         }
 
-        /* CSS ILLUSTRATION PLACEHOLDER */
         .story-image-frame {
             width: 100%;
-            max-width: 400px;
+            max-width: 350px;
             margin: 0 auto 25px auto;
             border: 3px dashed var(--border-color);
-            border-radius: 12px;
+            border-radius: 16px;
             background-color: var(--frame-bg);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            min-height: 200px;
+            min-height: 180px;
             padding: 20px;
             text-align: center;
-            position: relative;
-            overflow: hidden;
         }
 
         .placeholder-emoji {
-            font-size: 64px;
-            margin-bottom: 10px;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+            font-size: 72px;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.12));
+            animation: gentle-bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes gentle-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
         }
 
         .placeholder-text {
             font-family: var(--font-main);
-            font-size: 16px;
+            font-size: 15px;
             font-weight: bold;
             color: var(--text-color);
-            opacity: 0.7;
-            line-height: 1.4;
+            opacity: 0.6;
+            line-height: 1.3;
         }
 
         .phonics-section {
@@ -288,15 +295,8 @@
             display: block;
         }
 
-        .word-bank-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            font-family: var(--font-main);
-            font-size: 18px;
-        }
+        .word-bank-list { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-main); font-size: 18px; }
 
-        /* INTERACTIVE WORD CHIPS */
         .word-bank-item {
             background: var(--paper-color);
             padding: 6px 14px;
@@ -308,19 +308,8 @@
             box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
-        .word-bank-item:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-color);
-            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-        }
-
-        .word-bank-item.selected {
-            background: var(--accent-color);
-            color: white;
-            border-color: var(--accent-color);
-            transform: scale(1.1);
-            box-shadow: 0 0 0 3px rgba(255, 159, 67, 0.3);
-        }
+        .word-bank-item:hover { transform: translateY(-2px); border-color: var(--accent-color); box-shadow: 0 3px 8px rgba(0,0,0,0.1); }
+        .word-bank-item.selected { background: var(--accent-color); color: white; border-color: var(--accent-color); transform: scale(1.1); box-shadow: 0 0 0 3px rgba(255, 159, 67, 0.3); }
 
         .word-search-grid {
             font-family: monospace;
@@ -335,13 +324,7 @@
             border: 1px solid var(--border-color);
         }
 
-        .story-text {
-            font-family: var(--font-main);
-            font-size: 20px;
-            line-height: 2.0;
-            margin-bottom: 30px;
-            color: var(--text-color);
-        }
+        .story-text { font-family: var(--font-main); font-size: 20px; line-height: 2.0; margin-bottom: 30px; color: var(--text-color); }
 
         .blank-line {
             display: inline-block;
@@ -357,70 +340,30 @@
             padding: 0 4px;
         }
 
-        .blank-line:hover {
-            background-color: rgba(255, 159, 67, 0.1);
-            border-bottom-color: var(--accent-color);
-        }
+        .blank-line:hover { background-color: rgba(255, 159, 67, 0.1); border-bottom-color: var(--accent-color); }
+        .blank-line.filled { border-bottom-color: var(--success-color); color: var(--text-color); font-weight: bold; background-color: rgba(39, 174, 96, 0.08); }
 
-        .blank-line.filled {
-            border-bottom-color: var(--success-color);
-            color: var(--text-color);
-            font-weight: bold;
-            background-color: rgba(39, 174, 96, 0.08);
-        }
-
-        .footer-area {
-            border-top: 2px solid var(--primary-color);
-            padding: 15px 40px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: auto;
-            font-family: var(--font-ui);
-        }
-
-        .footer-brand {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 12px;
-            color: var(--text-color);
-            opacity: 0.6;
-        }
-
-        .footer-teacher-info {
-            font-size: 11px;
-            color: var(--text-color);
-            opacity: 0.7;
-            border-top: 1px dashed var(--border-color);
-            padding-top: 8px;
-        }
+        .footer-area { border-top: 2px solid var(--primary-color); padding: 15px 40px; display: flex; flex-direction: column; gap: 8px; margin-top: auto; font-family: var(--font-ui); }
+        .footer-brand { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-color); opacity: 0.6; }
+        .footer-teacher-info { font-size: 11px; color: var(--text-color); opacity: 0.7; border-top: 1px dashed var(--border-color); padding-top: 8px; }
 
         @media print {
             @page { margin: 0.5cm; size: A4 landscape; }
             body { background: white !important; color: black !important; padding: 0; -webkit-print-color-adjust: exact; }
             .controls, .no-print { display: none !important; }
-            .worksheet-container {
-                box-shadow: none !important;
-                border: 2px solid #000 !important;
-                width: 100% !important; max-width: 100% !important;
-                background: white !important; color: black !important;
-                min-height: auto !important;
-            }
-            .header-area { border-bottom: 2px solid #000 !important; padding: 15px 20px 10px 20px !important; background: white !important; }
-            .brand-title { text-shadow: none !important; color: #000 !important; font-size: 28px !important; }
-            .student-info-bar { max-width: 100% !important; margin-top: 10px !important; }
+            .worksheet-container { box-shadow: none !important; border: 2px solid #000 !important; width: 100% !important; max-width: 100% !important; background: white !important; color: black !important; min-height: auto !important; }
+            .header-area { border-bottom: 3px solid #000 !important; padding: 15px 20px 10px 20px !important; background: white !important; }
+            .header-area::before, .header-area::after { display: none !important; }
+            .brand-title { text-shadow: none !important; color: #000 !important; font-size: 26px !important; }
+            .student-info-bar { max-width: 100% !important; margin-top: 8px !important; }
             .info-input { border-bottom: 2px solid #000 !important; color: #000 !important; }
             .info-label { color: #000 !important; opacity: 1 !important; }
             .skill-badge { border: 2px solid #000 !important; color: #000 !important; background: white !important; }
             .footer-area { border-top: 2px solid #000 !important; padding: 10px 20px !important; }
             .content-area { padding: 15px 20px !important; }
-            .story-image-frame { 
-                border: 3px solid #000 !important; 
-                min-height: 120px !important; 
-                background: white !important;
-            }
-            .placeholder-emoji, .placeholder-text { color: #000 !important; opacity: 1 !important; }
+            .story-image-frame { border: 3px solid #000 !important; min-height: 120px !important; background: white !important; }
+            .placeholder-emoji { animation: none !important; }
+            .placeholder-icon, .placeholder-text { color: #000 !important; opacity: 1 !important; }
             .phonics-section { border: 1px solid #000 !important; background: white !important; }
             .word-bank-item { border: 2px solid #000 !important; }
             .word-search-grid { border: 1px solid #000 !important; }
@@ -436,24 +379,18 @@
             <label for="unit-select">Select Story:</label>
             <select id="unit-select"></select>
         </div>
-
         <button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
         <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
-        <button id="copy-link-btn" onclick="copyShareableLink()"> Copy Share Link</button>
+        <button id="copy-link-btn" onclick="copyShareableLink()">🔗 Copy Share Link</button>
     </div>
 
     <div class="worksheet-container" id="worksheet">
-
         <div class="header-area">
             <h1 class="brand-title">Aii Language Center</h1>
             <div class="subtitle">Phonics K-2 Fill-in-the-Blank Stories</div>
-            
-            <!-- PROGRESS BAR -->
             <div class="progress-bar-container">
-                <div class="progress-bar-fill" id="progress-bar-fill" style="width: 11.1%"></div>
+                <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
             </div>
-
-            <!-- STUDENT INFO FIELDS -->
             <div class="student-info-bar">
                 <div class="info-field">
                     <span class="info-label">Name:</span>
@@ -467,14 +404,11 @@
         </div>
 
         <div class="content-area">
-            <!-- PHONICS SKILL BADGE -->
             <div style="text-align: center;">
-                <span class="skill-badge" id="skill-badge">Short A</span>
+                <span class="skill-badge" id="skill-badge">Loading...</span>
             </div>
-            
             <h2 class="unit-title" id="unit-title">Loading...</h2>
 
-            <!-- CSS ILLUSTRATION PLACEHOLDER -->
             <div class="story-image-frame">
                 <div class="placeholder-emoji" id="placeholder-emoji">📖</div>
                 <div class="placeholder-text" id="image-placeholder-text">Illustration Area</div>
@@ -497,7 +431,7 @@
         <div class="footer-area">
             <div class="footer-brand">
                 <span>Aii Language Center • Phonics K-2 Practice</span>
-                <span id="page-indicator">Story 1 of 9</span>
+                <span id="page-indicator">Story 1 of 15</span>
             </div>
             <div class="footer-teacher-info">
                 Teacher Info: ESL Teacher Ry Mam &nbsp;|&nbsp; Time: 8–9 AM / 2–3 PM &nbsp;|&nbsp; Room #213 &nbsp;|&nbsp; CAP
@@ -506,148 +440,37 @@
     </div>
 
     <script>
-        // STORIES 1–9 WITH SKILL DATA AND EMOJIS
+        // COMPLETE STORIES 1–15 ARRAY
         const stories = [
-            {
-                id: 1,
-                title: "Unit 1. Nan's Shopping Bag",
-                skill: "Short A",
-                skillColor: "--skill-short-a",
-                emoji: "🛍️",
-                wordBank: ["Nan", "had", "bag", "jam", "ham", "pan", "can"],
-                wordSearch: `N a n h a d b a g j a m h a m p a n c a n
-x y z q w e r t y u i o p a s d f g h
-j k l z x c v b n m q w e r t y u i o p
-a s d f g h j k l z x c v b n m q w e r
-t y u i o p a s d f g h j k l z x c v b`,
-                story: "{{1}} went shopping. She {{2}} a big shopping {{3}}. Nan bought a jar of {{4}}. She bought a {{5}} for dinner. Then she bought a pot and a {{6}}. \"Now my bag is full,\" said Nan. \"I {{7}} go home!\""
-            },
-            {
-                id: 2,
-                title: "Unit 2. Sad Bab!",
-                skill: "Short A",
-                skillColor: "--skill-short-a",
-                emoji: "🐶",
-                wordBank: ["Bab", "wag", "nap", "Dad"],
-                wordSearch: `B a b w a g n a p D a d q w e r t y u i
-o p a s d f g h j k l z x c v b n m q w
-e r t y u i o p a s d f g h j k l z x c
-v b n m q w e r t y u i o p a s d f g h
-j k l z x c v b n m q w e r t y u i o p`,
-                story: "{{1}} was a pup. She was home alone. First, she {{2}} around the house. Next, she played with a doll. Then Bab took a {{3}}. Soon Mom and {{4}} came home."
-            },
-            {
-                id: 3,
-                title: "Unit 3. Dot the Frog",
-                skill: "Short O",
-                skillColor: "--skill-short-o",
-                emoji: "",
-                wordBank: ["Dot", "not", "log", "sob", "dog"],
-                wordSearch: `D o t n o t l o g s o b d o g q w e r t
-y u i o p a s d f g h j k l z x c v b n
-m q w e r t y u i o p a s d f g h j k l
-z x c v b n m q w e r t y u i o p a s d
-f g h j k l z x c v b n m q w e r t y u`,
-                story: "Once there was a frog named {{1}}. She was very sad. \"I do {{2}} have a friend,\" she said. Dot sat on a {{3}} and began to {{4}}. Just then, a {{5}} came by. \"I will be your friend,\" said the dog. \"We will have a lot of fun!\""
-            },
-            {
-                id: 4,
-                title: "Unit 4. Does It Fit?",
-                skill: "Short I",
-                skillColor: "--skill-short-i",
-                emoji: "🧥",
-                wordBank: ["zip", "fit", "big", "fix"],
-                wordSearch: `z i p f i t b i g f i x q w e r t y u i
-o p a s d f g h j k l z x c v b n m q w
-e r t y u i o p a s d f g h j k l z x c
-v b n m q w e r t y u i o p a s d f g h
-j k l z x c v b n m q w e r t y u i o p`,
-                story: "Min put on her jacket. She could not {{1}} it up! \"My jacket does not {{2}},\" said Min. \"It is not {{3}} enough,\" said Mom. \"Can you {{4}} it?\" asked Min. Mom did not think so."
-            },
-            {
-                id: 5,
-                title: "Unit 5. Fly Away!",
-                skill: "Blends (bl, fl, pl)",
-                skillColor: "--skill-blends",
-                emoji: "✈️",
-                wordBank: ["plane", "blanket", "blue", "float", "fly", "places"],
-                wordSearch: `p l a n e b l a n k e t b l u e f l o a
-t f l y p l a c e s q w e r t y u i o p
-a s d f g h j k l z x c v b n m q w e r
-t y u i o p a s d f g h j k l z x c v b
-n m q w e r t y u i o p a s d f g h j k`,
-                story: "I was on a {{1}} for the first time. We were going to Florida to visit Grandma. I got a pillow and a {{2}}. I looked out the window at the {{3}} sky. I saw fluffy clouds {{4}} by. It's fun to {{5}} to new {{6}}!"
-            },
-            {
-                id: 6,
-                title: "Unit 6. Silly Crow",
-                skill: "Digraphs (br, cr)",
-                skillColor: "--skill-digraphs",
-                emoji: "🐦‍",
-                wordBank: ["crow", "creek", "brag", "brave", "cry", "bring"],
-                wordSearch: `c r o w c r e e k b r a g b r a v e c r
-y b r i n g q w e r t y u i o p a s d f
-g h j k l z x c v b n m q w e r t y u i
-o p a s d f g h j k l z x c v b n m q w
-e r t y u i o p a s d f g h j k l z x c`,
-                story: "A silly {{1}} lived near a {{2}}. He liked to {{3}} about how great he was. \"I'm so smart and {{4}}!\" he said. Soon the other birds left him alone. The crow felt sad and started to {{5}}. \"I'll stop bragging,\" he said. \"That will {{6}} my friends back.\" And it did!"
-            },
-            {
-                id: 7,
-                title: "Unit 7. Asleep and Awake",
-                skill: "Long A (ai, ay)",
-                skillColor: "--skill-long-vowels",
-                emoji: "😴",
-                wordBank: ["asleep", "high", "book", "off", "about", "awake"],
-                wordSearch: `a s l e e p h i g h b o o k o f f a b o u t
-q w e r t y u i o p a s d f g h j k l z
-x c v b n m q w e r t y u i o p a s d f
-g h j k l z x c v b n m q w e r t y u i
-o p a s d f g h j k l z x c v b n m q w`,
-                story: "Before I fall {{1}}, this is what I do. I look at the moon and stars {{2}}. I read my favorite {{3}}. Then I shut {{4}} the light and think {{5}} tomorrow. After that, I stop thinking. The next thing I know it's morning, and I'm wide {{6}}!"
-            },
-            {
-                id: 8,
-                title: "Unit 8. Hit the Ball!",
-                skill: "Short I Sight Words",
-                skillColor: "--skill-sight-words",
-                emoji: "",
-                wordBank: ["kid", "did", "Tim", "him", "hit", "win"],
-                wordSearch: `k i d d i d T i m h i m h i t w i n
-q w e r t y u i o p a s d f g h j k l z
-x c v b n m q w e r t y u i o p a s d f
-g h j k l z x c v b n m q w e r t y u i
-o p a s d f g h j k l z x c v b n m q w`,
-                story: "{{1}} is up at bat. \"I hope I can {{2}} the ball,\" he said. \"I want my team to {{3}}.\" Now the ball was coming at {{4}}. {{5}} hit the ball and ran. \"Look at that {{6}} go!\" yelled the crowd. Tim did it! He made a home run!"
-            },
-            {
-                id: 9,
-                title: "Unit 9. Little Cub",
-                skill: "Short U",
-                skillColor: "--skill-short-u",
-                emoji: "🐻",
-                wordBank: ["cub", "fun", "hug", "mud", "dug", "tub"],
-                wordSearch: `c u b f u n h u g m u d d u g t u b
-q w e r t y u i o p a s d f g h j k l z
-x c v b n m q w e r t y u i o p a s d f
-g h j k l z x c v b n m q w e r t y u i
-o p a s d f g h j k l z x c v b n m q w`,
-                story: "A little {{1}} went out to play. \"Have {{2}}!\" said Mom. She gave him a {{3}}. The little cub played in the {{4}} all day. He {{5}} a deep hole and made mud pies. When the little cub came home, Mom said, \"Get into the {{6}} and take a bath!\""
-            }
+            { id: 1, title: "Unit 1. Nan's Shopping Bag", skill: "Short A", skillColor: "--skill-short-a", emoji: "🛍️", wordBank: ["Nan", "had", "bag", "jam", "ham", "pan", "can"], wordSearch: `N a n h a d b a g j a m h a m p a n c a n\nx y z q w e r t y u i o p a s d f g h\nj k l z x c v b n m q w e r t y u i o p\na s d f g h j k l z x c v b n m q w e r\nt y u i o p a s d f g h j k l z x c v b`, story: "{{1}} went shopping. She {{2}} a big shopping {{3}}. Nan bought a jar of {{4}}. She bought a {{5}} for dinner. Then she bought a pot and a {{6}}. \"Now my bag is full,\" said Nan. \"I {{7}} go home!\"" },
+            { id: 2, title: "Unit 2. Sad Bab!", skill: "Short A", skillColor: "--skill-short-a", emoji: "🐶", wordBank: ["Bab", "wag", "nap", "Dad"], wordSearch: `B a b w a g n a p D a d q w e r t y u i\no p a s d f g h j k l z x c v b n m q w\ne r t y u i o p a s d f g h j k l z x c\nv b n m q w e r t y u i o p a s d f g h\nj k l z x c v b n m q w e r t y u i o p`, story: "{{1}} was a pup. She was home alone. First, she {{2}} around the house. Next, she played with a doll. Then Bab took a {{3}}. Soon Mom and {{4}} came home." },
+            { id: 3, title: "Unit 3. Dot the Frog", skill: "Short O", skillColor: "--skill-short-o", emoji: "🐸", wordBank: ["Dot", "not", "log", "sob", "dog"], wordSearch: `D o t n o t l o g s o b d o g q w e r t\ny u i o p a s d f g h j k l z x c v b n\nm q w e r t y u i o p a s d f g h j k l\nz x c v b n m q w e r t y u i o p a s d\nf g h j k l z x c v b n m q w e r t y u`, story: "Once there was a frog named {{1}}. She was very sad. \"I do {{2}} have a friend,\" she said. Dot sat on a {{3}} and began to {{4}}. Just then, a {{5}} came by. \"I will be your friend,\" said the dog. \"We will have a lot of fun!\"" },
+            { id: 4, title: "Unit 4. Does It Fit?", skill: "Short I", skillColor: "--skill-short-i", emoji: "🧥", wordBank: ["zip", "fit", "big", "fix"], wordSearch: `z i p f i t b i g f i x q w e r t y u i\no p a s d f g h j k l z x c v b n m q w\ne r t y u i o p a s d f g h j k l z x c\nv b n m q w e r t y u i o p a s d f g h\nj k l z x c v b n m q w e r t y u i o p`, story: "Min put on her jacket. She could not {{1}} it up! \"My jacket does not {{2}},\" said Min. \"It is not {{3}} enough,\" said Mom. \"Can you {{4}} it?\" asked Min. Mom did not think so." },
+            { id: 5, title: "Unit 5. Fly Away!", skill: "Blends (bl, fl, pl)", skillColor: "--skill-blends", emoji: "✈️", wordBank: ["plane", "blanket", "blue", "float", "fly", "places"], wordSearch: `p l a n e b l a n k e t b l u e f l o a\nt f l y p l a c e s q w e r t y u i o p\na s d f g h j k l z x c v b n m q w e r\nt y u i o p a s d f g h j k l z x c v b\nn m q w e r t y u i o p a s d f g h j k`, story: "I was on a {{1}} for the first time. We were going to Florida to visit Grandma. I got a pillow and a {{2}}. I looked out the window at the {{3}} sky. I saw fluffy clouds {{4}} by. It's fun to {{5}} to new {{6}}!" },
+            { id: 6, title: "Unit 6. Silly Crow", skill: "Digraphs (br, cr)", skillColor: "--skill-digraphs", emoji: "🐦‍⬛", wordBank: ["crow", "creek", "brag", "brave", "cry", "bring"], wordSearch: `c r o w c r e e k b r a g b r a v e c r\ny b r i n g q w e r t y u i o p a s d f\ng h j k l z x c v b n m q w e r t y u i\no p a s d f g h j k l z x c v b n m q w\ne r t y u i o p a s d f g h j k l z x c`, story: "A silly {{1}} lived near a {{2}}. He liked to {{3}} about how great he was. \"I'm so smart and {{4}}!\" he said. Soon the other birds left him alone. The crow felt sad and started to {{5}}. \"I'll stop bragging,\" he said. \"That will {{6}} my friends back.\" And it did!" },
+            { id: 7, title: "Unit 7. Asleep and Awake", skill: "Long A (ai, ay)", skillColor: "--skill-long-vowels", emoji: "😴", wordBank: ["asleep", "high", "book", "off", "about", "awake"], wordSearch: `a s l e e p h i g h b o o k o f f a b o u t\nq w e r t y u i o p a s d f g h j k l z\nx c v b n m q w e r t y u i o p a s d f\ng h j k l z x c v b n m q w e r t y u i\no p a s d f g h j k l z x c v b n m q w`, story: "Before I fall {{1}}, this is what I do. I look at the moon and stars {{2}}. I read my favorite {{3}}. Then I shut {{4}} the light and think {{5}} tomorrow. After that, I stop thinking. The next thing I know it's morning, and I'm wide {{6}}!" },
+            { id: 8, title: "Unit 8. Hit the Ball!", skill: "Short I Sight Words", skillColor: "--skill-sight-words", emoji: "⚾", wordBank: ["kid", "did", "Tim", "him", "hit", "win"], wordSearch: `k i d d i d T i m h i m h i t w i n\nq w e r t y u i o p a s d f g h j k l z\nx c v b n m q w e r t y u i o p a s d f\ng h j k l z x c v b n m q w e r t y u i\no p a s d f g h j k l z x c v b n m q w`, story: "{{1}} is up at bat. \"I hope I can {{2}} the ball,\" he said. \"I want my team to {{3}}.\" Now the ball was coming at {{4}}. {{5}} hit the ball and ran. \"Look at that {{6}} go!\" yelled the crowd. Tim did it! He made a home run!" },
+            { id: 9, title: "Unit 9. Little Cub", skill: "Short U", skillColor: "--skill-short-u", emoji: "🐻", wordBank: ["cub", "fun", "hug", "mud", "dug", "tub"], wordSearch: `c u b f u n h u g m u d d u g t u b\nq w e r t y u i o p a s d f g h j k l z\nx c v b n m q w e r t y u i o p a s d f\ng h j k l z x c v b n m q w e r t y u i\no p a s d f g h j k l z x c v b n m q w`, story: "A little {{1}} went out to play. \"Have {{2}}!\" said Mom. She gave him a {{3}}. The little cub played in the {{4}} all day. He {{5}} a deep hole and made mud pies. When the little cub came home, Mom said, \"Get into the {{6}} and take a bath!\"" },
+            { id: 10, title: "Unit 10. Let's Trade!", skill: "Long A (a-e)", skillColor: "--skill-long-vowels", emoji: "🤝", wordBank: ["trade", "cake", "make", "lake", "name", "game"], wordSearch: `t r a d e c a k e m a k e l a k e n a m e\nq w e r t y u i o p a s d f g h j k l z\nx c v b n m q w e r t y u i o p a s d f\ng h j k l z x c v b n m q w e r t y u i\no p a s d f g h j k l z x c v b n m q w`, story: "\"Let's {{1}},\" said Jane. \"I will give you my {{2}} if you give me your toy.\" \"OK,\" said Jake. \"But first let's go to the {{3}} and {{4}} a sandcastle.\" They had a great {{5}} by the {{6}}." },
+            { id: 11, title: "Unit 11. Rainy Day", skill: "Long A (ai, ay)", skillColor: "--skill-vowel-teams", emoji: "🌧️", wordBank: ["paint", "gray", "rain", "play", "day", "pail"], wordSearch: `p a i n t g r a y r a i n p l a y d a y\nq w e r t y u i o p a s d f g h j k l z\nx c v b n m q w e r t y u i o p a s d f\ng h j k l z x c v b n m q w e r t y u i\no p a s d f g h j k l z x c v b n m q w`, story: "Grandma and I will {{1}} the porch. We have our brushes. We have a {{2}} of paint. Then it starts to {{3}}! \"Tomorrow is another {{4}},\" says Grandma. \"Let's go inside and {{5}} a {{6}} game.\"" },
+            { id: 12, title: "Unit 12. What Did Jean See?", skill: "Long E (ea, ee)", skillColor: "--skill-vowel-teams", emoji: "👀", wordBank: ["Jean", "sleep", "need", "bees", "eating", "see"], wordSearch: `J e a n s l e e p n e e d b e e s e a t i n g\nq w e r t y u i o p a s d f g h j k l z\nx c v b n m q w e r t y u i o p a s d f\ng h j k l z x c v b n m q w e r t y u i\no p a s d f g h j k l z x c v b n m q w`, story: "{{1}} sat under a big tree. \"I {{2}} a nap,\" she said. But there were so many things to {{3}}! Jean looked at some ducks {{4}} grass. Then she looked at some {{5}} buzzing around flowers. \"I will {{6}} later,\" said Jean." },
+            { id: 13, title: "Unit 13. New Homes for Animals", skill: "Inflected Endings (-ing, -ed)", skillColor: "--skill-inflections", emoji: "🐾", wordBank: ["destroyed", "humans", "climate", "stay", "homeless", "wildlife", "conservationists", "plan"], wordSearch: `d e s t r o y e d h u m a n s c l i m a t e\nq w e r t y u i o p a s d f g h j k l z\nx c v b n m q w e r t y u i o p a s d f\ng h j k l z x c v b n m q w e r t y u i\no p a s d f g h j k l z x c v b n m q w`, story: "A lot of animals' homes are being {{1}} by {{2}} or {{3}} change. If animals {{4}} in those places, they may die or become {{5}}. However, {{6}} {{7}} are working hard. They find new places for these animals to live and {{8}} how to move them there." },
+            { id: 14, title: "Unit 14. Doctor Fish", skill: "Contractions (can't, don't)", skillColor: "--skill-contractions", emoji: "🐟", wordBank: ["also", "believed", "sometimes", "spring", "treat", "skin", "instead", "chemical", "creams"], wordSearch: `a l s o b e l i e v e d s o m e t i m e s s p r i n g\nq w e r t y u i o p a s d f g h j k l z\nx c v b n m q w e r t y u i o p a s d f\ng h j k l z x c v b n m q w e r t y u i\no p a s d f g h j k l z x c v b n m q w`, story: "For a long time, people have known that eating fish is healthy. It is {{1}} {{2}} that eating fish is good for our skin. Now people are noticing that living fish, {{3}} called \"doctor fish,\" can also be good for our skin. Going to a \"doctor fish\" hot {{4}} is becoming a popular way to {{5}} {{6}} conditions {{7}} of {{8}} {{9}}." },
+            { id: 15, title: "Unit 15. DNA Bank", skill: "R-Controlled Vowels (ar, er, ir)", skillColor: "--skill-r-controlled", emoji: "🧬", wordBank: ["endangered", "species", "laws", "protect", "still", "disappearing", "problem", "quickly"], wordSearch: `e n d a n g e r e d s p e c i e s l a w s\nq w e r t y u i o p a s d f g h j k l z\nx c v b n m q w e r t y u i o p a s d f\ng h j k l z x c v b n m q w e r t y u i\no p a s d f g h j k l z x c v b n m q w`, story: "An {{1}} {{2}} is a plant or animal that is in danger of becoming extinct. Although many countries have created {{3}} to {{4}} endangered species, they are {{5}} {{6}}. To solve this {{7}} {{8}}, a team of scientists is building a global DNA bank." }
         ];
 
         // ELEMENT REFERENCES
-        const unitSelect        = document.getElementById('unit-select');
-        const unitTitle         = document.getElementById('unit-title');
-        const skillBadge        = document.getElementById('skill-badge');
-        const placeholderEmoji  = document.getElementById('placeholder-emoji');
-        const placeholderText   = document.getElementById('image-placeholder-text');
-        const wordBankList      = document.getElementById('word-bank-list');
-        const wordSearchGrid    = document.getElementById('word-search-grid');
-        const storyText         = document.getElementById('story-text');
-        const themeToggleBtn    = document.getElementById('theme-toggle');
-        const pageIndicator     = document.getElementById('page-indicator');
-        const progressBarFill   = document.getElementById('progress-bar-fill');
+        const unitSelect = document.getElementById('unit-select');
+        const unitTitle = document.getElementById('unit-title');
+        const skillBadge = document.getElementById('skill-badge');
+        const placeholderEmoji = document.getElementById('placeholder-emoji');
+        const placeholderText = document.getElementById('image-placeholder-text');
+        const wordBankList = document.getElementById('word-bank-list');
+        const wordSearchGrid = document.getElementById('word-search-grid');
+        const storyText = document.getElementById('story-text');
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const pageIndicator = document.getElementById('page-indicator');
+        const progressBarFill = document.getElementById('progress-bar-fill');
 
         // ROBUST LOADER
         function init() {
@@ -673,8 +496,7 @@ o p a s d f g h j k l z x c v b n m q w`,
         }
 
         function updateURL(id) {
-            const newUrl = window.location.protocol + "//" + window.location.host +
-                           window.location.pathname + "?story=" + id;
+            const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + "?story=" + id;
             window.history.pushState({ path: newUrl }, '', newUrl);
         }
 
@@ -685,30 +507,23 @@ o p a s d f g h j k l z x c v b n m q w`,
             unitTitle.textContent = story.title;
             pageIndicator.textContent = `Story ${id} of ${stories.length}`;
             
-            // Update progress bar
             const progress = (id / stories.length) * 100;
             progressBarFill.style.width = `${progress}%`;
 
-            // Update skill badge
             skillBadge.textContent = story.skill;
             skillBadge.style.backgroundColor = `var(${story.skillColor})`;
 
-            // Update illustration placeholder
             placeholderEmoji.textContent = story.emoji;
             placeholderText.textContent = `${story.title}\n${story.skill}`;
 
-            // Build word bank with click interaction
             wordBankList.innerHTML = '';
             story.wordBank.forEach(word => {
                 const span = document.createElement('span');
                 span.className = 'word-bank-item';
                 span.textContent = word;
                 span.addEventListener('click', () => {
-                    // Toggle selection
                     document.querySelectorAll('.word-bank-item').forEach(w => w.classList.remove('selected'));
                     span.classList.add('selected');
-                    
-                    // Store selected word for blank filling
                     window._selectedWord = word;
                 });
                 wordBankList.appendChild(span);
@@ -730,24 +545,19 @@ o p a s d f g h j k l z x c v b n m q w`,
                         blank.textContent = window._selectedWord;
                         blank.classList.add('filled');
                         
-                        // Mark word as used
-                        const usedChip = Array.from(document.querySelectorAll('.word-bank-item'))
-                            .find(w => w.textContent === window._selectedWord);
+                        const usedChip = Array.from(document.querySelectorAll('.word-bank-item')).find(w => w.textContent === window._selectedWord);
                         if (usedChip) {
                             usedChip.classList.remove('selected');
                             usedChip.style.opacity = '0.4';
                             usedChip.style.pointerEvents = 'none';
                         }
-                        
                         window._selectedWord = null;
                     } else if (blank.classList.contains('filled')) {
-                        // Clear the blank and restore word
                         const clearedWord = blank.textContent;
                         blank.textContent = '';
                         blank.classList.remove('filled');
                         
-                        const restoredChip = Array.from(document.querySelectorAll('.word-bank-item'))
-                            .find(w => w.textContent === clearedWord);
+                        const restoredChip = Array.from(document.querySelectorAll('.word-bank-item')).find(w => w.textContent === clearedWord);
                         if (restoredChip) {
                             restoredChip.style.opacity = '1';
                             restoredChip.style.pointerEvents = 'auto';
